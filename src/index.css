@@ -1,0 +1,203 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --ink: #080808;
+  --surface: #111111;
+  --line: rgba(255, 255, 255, 0.1);
+  --muted: rgba(255, 255, 255, 0.62);
+  --accent: #f5d000;
+  font-family: "Manrope", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html { scroll-behavior: smooth; background: var(--ink); }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--ink); color: white; -webkit-font-smoothing: antialiased; }
+body, button, input, textarea { font-family: "Manrope", sans-serif; }
+h1, h2, h3, h4, .font-display { font-family: "Space Grotesk", sans-serif; }
+.font-mono { font-family: "IBM Plex Mono", monospace; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+section[id] { scroll-margin-top: 5rem; }
+::selection { background: var(--accent); color: #080808; }
+
+.section-shell { width: min(100% - 2.5rem, 1280px); margin-inline: auto; }
+.section-space { padding-block: clamp(5.5rem, 10vw, 9rem); }
+.eyebrow { display: flex; align-items: center; gap: 0.7rem; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(255,255,255,0.56); }
+.display-title { font-family: "Space Grotesk", sans-serif; font-size: clamp(2.65rem, 5.5vw, 5.65rem); font-weight: 600; line-height: 0.96; letter-spacing: -0.055em; color: white; }
+.body-copy { font-size: 0.98rem; line-height: 1.85; color: var(--muted); }
+
+.hero-grid { position: absolute; inset: 0; opacity: 0.22; background-image: linear-gradient(rgba(255,255,255,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.09) 1px, transparent 1px); background-size: 72px 72px; mask-image: linear-gradient(to bottom, black, transparent 88%); }
+.status-dot { width: 0.55rem; height: 0.55rem; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 6px rgba(245,208,0,0.1); animation: signal 2.2s ease-in-out infinite; }
+.hero-visual-stage { isolation: isolate; background: radial-gradient(circle at 48% 48%, rgba(255,255,255,0.045), transparent 43%); }
+.hero-visual-stage::before { content: ""; position: absolute; inset: 7%; z-index: -1; border: 1px solid rgba(255,255,255,0.06); border-radius: 50%; }
+.hero-wireframe { z-index: 0; opacity: 0.94; }
+.hero-wireframe-fallback { z-index: 0; background: radial-gradient(circle at 67% 31%, rgba(245,208,0,0.11), transparent 32%); }
+.hero-wireframe-fallback::before { content: ""; position: absolute; right: 1%; top: 5%; width: 72%; aspect-ratio: 1; border: 1px solid rgba(245,208,0,0.2); clip-path: polygon(50% 0,91% 19%,100% 61%,72% 100%,24% 92%,0 54%,14% 12%); }
+.hero-portrait { filter: drop-shadow(0 22px 44px rgba(0,0,0,0.5)) drop-shadow(0 0 26px rgba(245,208,0,0.09)); }
+/* Chamfered HUD spec plate. The outer element IS the rim — clip-path cuts a
+   border away, so the rim is drawn as a filled shape with the portrait inset
+   inside a second copy of the same shape. */
+.hero-plate { --chamfer: 46px; --rim: 1.5px; position: absolute; inset: 0; background: linear-gradient(140deg, #f5d000 0%, rgba(245,208,0,0.85) 30%, rgba(255,255,255,0.5) 55%, rgba(245,208,0,0.7) 100%); clip-path: polygon(var(--chamfer) 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer)), 0 var(--chamfer)); }
+.hero-plate-inner { position: absolute; inset: var(--rim); overflow: hidden; background: #050505; clip-path: polygon(var(--chamfer) 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer)), 0 var(--chamfer)); }
+/* Scan lines keep the portrait reading as a readout rather than a photo frame. */
+.hero-plate-inner::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5; background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.26) 0 1px, transparent 1px 3px); }
+/* Registration brackets sit outside the plate so they clear the chamfered corners. */
+.hero-plate-frame { --len: 26px; --w: 2px; position: absolute; inset: -14px; pointer-events: none;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 0 / var(--len) var(--w) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 0 0 / var(--w) var(--len) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 100% 0 / var(--len) var(--w) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 100% 0 / var(--w) var(--len) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 0 100% / var(--len) var(--w) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 0 100% / var(--w) var(--len) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 100% 100% / var(--len) var(--w) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 100% 100% / var(--w) var(--len) no-repeat; }
+.hero-plate-frame::before, .hero-plate-frame::after { content: ""; position: absolute; top: 50%; height: 34%; width: 9px; transform: translateY(-50%); background: repeating-linear-gradient(to bottom, rgba(245,208,0,0.55) 0 1px, transparent 1px 13px); }
+.hero-plate-frame::before { left: -17px; }
+.hero-plate-frame::after { right: -17px; }
+/* Lock-on sequence. Delays are tuned to the hero intro timeline in
+   usePortfolioAnimations.ts, which lands [data-hero="visual"] at ~2.3s — the
+   reticle converges while the plate is still fading up, then the sweep idles. */
+@keyframes plate-lock { from { opacity: 0; transform: scale(1.14); } to { opacity: 1; transform: scale(1); } }
+@keyframes plate-tick { from { opacity: 0; transform: translateY(-50%) scaleY(0.35); } to { opacity: 1; transform: translateY(-50%) scaleY(1); } }
+@keyframes plate-id { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+/* One animation covers both the boot pass and the idle: the sweep crosses in
+   the first 20% of the cycle, then waits out the rest. */
+@keyframes plate-sweep {
+  0% { opacity: 0; transform: translateY(-100%); }
+  3% { opacity: 0.85; }
+  20% { opacity: 0.85; transform: translateY(1000%); }
+  24%, 100% { opacity: 0; transform: translateY(1000%); }
+}
+/* Idle loops — these take over once the entrance finishes, so the frame keeps
+   reading as live instrumentation instead of a settled graphic. The breathe
+   animation is listed after plate-lock so it wins the shared transform at
+   handoff; the tick feed animates background-position, so it never collides. */
+@keyframes plate-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.014); } }
+@keyframes plate-feed-down { from { background-position-y: 0; } to { background-position-y: 13px; } }
+@keyframes plate-feed-up { from { background-position-y: 0; } to { background-position-y: -13px; } }
+.hero-plate-frame { animation: plate-lock 0.75s cubic-bezier(0.16, 1, 0.3, 1) 1.5s both, plate-breathe 5s ease-in-out 2.25s infinite; }
+/* Counter-scrolling columns read as an instrument, not a repeating texture. */
+.hero-plate-frame::before { animation: plate-tick 0.5s ease-out 1.95s both, plate-feed-down 2.6s linear 2.45s infinite; }
+.hero-plate-frame::after { animation: plate-tick 0.5s ease-out 2.05s both, plate-feed-up 2.6s linear 2.45s infinite; }
+.hero-plate-id { animation: plate-id 0.5s ease-out 2.25s both; }
+/* A scan line with a trail behind it. Plain alpha, not screen — screen
+   brightens dark pixels hardest, which blew out the hair and jacket. */
+.hero-plate-sweep { position: absolute; inset-inline: 0; top: 0; height: 10%; pointer-events: none; background: linear-gradient(to bottom, rgba(245,208,0,0) 0%, rgba(245,208,0,0.13) 88%, rgba(245,208,0,0.3) 94%, rgba(255,248,192,0.55) 97%, rgba(255,248,192,0.65) 100%); animation: plate-sweep 6.5s linear 2.35s infinite; }
+
+/* The cut scales with the plate so it reads as decisive at every width. */
+@media (min-width: 1024px) { .hero-plate { --chamfer: 58px; } }
+.hero-plate-id { position: absolute; left: 2px; top: -1.75rem; white-space: nowrap; font-family: "IBM Plex Mono", monospace; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
+.hero-portrait-image { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 28%; }
+.hero-portrait-image--r, .hero-portrait-image--c { opacity: 0; will-change: transform, opacity, clip-path; }
+.hero-portrait-image--r { mix-blend-mode: screen; filter: url(#hero-glitch-r); }
+.hero-portrait-image--c { mix-blend-mode: screen; filter: url(#hero-glitch-c); }
+.hero-glitch-defs { position: absolute; width: 0; height: 0; pointer-events: none; }
+.hero-discipline-tag { display: inline-flex; align-items: center; border-left: 1px solid rgba(245,208,0,0.55); background: rgba(255,255,255,0.04); padding: 0.48rem 0.72rem; font-family: "IBM Plex Mono", monospace; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.62); }
+.technical-chip { display: inline-flex; border: 1px solid rgba(255,255,255,0.13); border-radius: 999px; background: rgba(8,8,8,0.72); padding: 0.45rem 0.7rem; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.68); backdrop-filter: blur(10px); }
+
+.button { display: inline-flex; min-height: 3.25rem; align-items: center; justify-content: center; gap: 0.65rem; border-radius: 999px; padding: 0.8rem 1.35rem; font-size: 0.82rem; font-weight: 700; transition: transform 220ms ease, border-color 220ms ease, background 220ms ease, color 220ms ease; }
+.button:hover { transform: translateY(-2px); }
+.button-accent { background: var(--accent); color: #080808; }
+.button-accent:hover { background: #ffe033; }
+.button-ghost { border: 1px solid rgba(255,255,255,0.2); color: white; }
+.button-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.nav-link { position: relative; border-radius: 999px; padding: 0.55rem 0.72rem; font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.48); transition: color 180ms ease; }
+.nav-link:hover, .nav-link-active { color: white; }
+.nav-link-active::after { content: ""; position: absolute; bottom: 0.1rem; left: 50%; width: 0.28rem; height: 0.28rem; border-radius: 50%; background: var(--accent); transform: translateX(-50%); }
+/* Capabilities — all four columns share one internal grid, so the category
+   label, heading, divider and first skill row land on the same vertical
+   positions regardless of how long the heading or any skill label runs. */
+.capability-card { display: grid; grid-template-rows: auto auto auto 1fr; padding: 1.75rem; background: #0c0c0c; }
+.capability-code { font-size: 0.65rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.25em; text-transform: uppercase; white-space: nowrap; color: var(--accent); }
+/* Reserves two lines so one- and two-line headings push the divider equally. */
+.capability-title { margin-top: 1.25rem; min-height: 2.4em; font-family: "Space Grotesk", sans-serif; font-size: clamp(1.45rem, 1.8vw, 1.75rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: white; }
+.capability-rule { margin-top: 1.5rem; height: 1px; overflow: hidden; background: rgba(255,255,255,0.1); }
+.capability-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1.5rem; align-content: start; margin-top: 1.75rem; }
+/* Two-track grid keeps wrapped labels hanging clear of the index number. */
+.capability-item { display: grid; grid-template-columns: 1.375rem minmax(0, 1fr); align-items: start; font-size: 0.875rem; line-height: 1.5rem; color: rgba(255,255,255,0.66); }
+.capability-index { font-family: "IBM Plex Mono", monospace; font-size: 0.58rem; line-height: 1.5rem; color: rgba(255,255,255,0.25); }
+
+.service-row { transition: padding 250ms ease, background 250ms ease; }
+.service-row:hover { padding-inline: 1rem; background: rgba(255,255,255,0.025); }
+
+/* Selected work — horizontal snap rail. Cards are uniform width so the arrow
+   buttons and dot indicators can treat one card as one scroll step. */
+.project-rail { position: relative; display: flex; gap: 1.5rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; padding-block: 0.35rem; }
+.project-rail::-webkit-scrollbar { display: none; }
+
+.project-card { display: flex; flex-direction: column; flex: 0 0 85%; scroll-snap-align: start; overflow: hidden; border: 1px solid var(--line); border-radius: 1.5rem; background: #101010; transition: transform 260ms ease, border-color 260ms ease, background 260ms ease; }
+.project-card-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #181818; }
+.project-art { display: block; height: 100%; width: 100%; opacity: 0.9; transition: transform 700ms ease, opacity 700ms ease; }
+.project-card-tags { position: absolute; inset-inline: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.85rem; background: linear-gradient(to top, rgba(8,8,8,0.94), rgba(8,8,8,0)); }
+
+@media (hover: hover) {
+  .project-card:hover { transform: translateY(-4px); border-color: rgba(245,208,0,0.32); background: #141414; }
+  .project-card:hover .project-art { transform: scale(1.03); opacity: 1; }
+  .project-card-tags { transform: translateY(101%); opacity: 0; transition: transform 320ms ease, opacity 320ms ease; }
+  .project-card:hover .project-card-tags, .project-card:focus-within .project-card-tags { transform: translateY(0); opacity: 1; }
+}
+
+.rail-arrow { display: inline-flex; height: 2.75rem; width: 2.75rem; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; font-size: 1rem; color: white; transition: border-color 200ms ease, color 200ms ease, opacity 200ms ease; }
+.rail-arrow:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.rail-arrow:disabled { cursor: default; opacity: 0.28; }
+
+.rail-dot { height: 0.4rem; width: 0.4rem; border-radius: 999px; background: rgba(255,255,255,0.22); transition: width 260ms ease, background 260ms ease; }
+.rail-dot:hover { background: rgba(255,255,255,0.45); }
+.rail-dot-active { width: 1.5rem; background: var(--accent); }
+/* While autoplay is running the active dot fills to telegraph the next advance. */
+.rail-dot-active.rail-dot-live { background: linear-gradient(to right, var(--accent) 50%, rgba(255,255,255,0.22) 50%); background-size: 200% 100%; animation: rail-progress 4.5s linear infinite; }
+@keyframes rail-progress { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* Basis stays just under an exact fraction so the next card always peeks. */
+@media (min-width: 768px) { .project-card { flex-basis: 46%; } }
+@media (min-width: 1024px) { .project-card { flex-basis: 31%; } }
+
+/* Contact cards invert from yellow to black. Both states set colour explicitly
+   so the dimmed label keeps AA contrast against yellow and against black. */
+.contact-method { background: var(--accent); padding: 1rem; color: #080808; transition: background-color 200ms ease, color 200ms ease; }
+.contact-method:hover, .contact-method:focus-visible { background: #080808; color: #ffffff; }
+.contact-method-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.7; }
+/* The global accent ring is yellow-on-yellow here; once inverted, white reads. */
+.contact-method:focus-visible { outline-color: #ffffff; }
+
+.form-label { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.48); }
+.form-input { display: block; width: 100%; margin-top: 0.65rem; border: 0; border-bottom: 1px solid rgba(255,255,255,0.18); border-radius: 0; background: transparent; padding: 0.8rem 0; font-size: 1rem; font-weight: 500; letter-spacing: normal; text-transform: none; color: white; outline: none; transition: border-color 180ms ease; }
+.form-input::placeholder { color: rgba(255,255,255,0.25); }
+.form-input:focus { border-color: var(--accent); }
+
+.skip-link { position: fixed; left: 1rem; top: 1rem; z-index: 100; transform: translateY(-200%); border-radius: 999px; background: var(--accent); padding: 0.7rem 1rem; font-size: 0.8rem; font-weight: 700; color: black; transition: transform 180ms ease; }
+.skip-link:focus { transform: translateY(0); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@keyframes signal { 50% { opacity: 0.5; box-shadow: 0 0 0 10px rgba(245,208,0,0); } }
+/* The hero portrait blob glitch (RGB channel split + slice) is GSAP-driven; see
+   src/hooks/useHeroGlitch.ts. It respects reduced-motion and disables the idle
+   pulse on mobile. */
+
+@media (min-width: 640px) { .capability-card { padding: 2.25rem; } }
+
+@media (max-width: 767px) {
+  .section-shell { width: min(100% - 2rem, 1280px); }
+  .section-space { padding-block: 5rem; }
+  .service-row:hover { padding-inline: 0; background: transparent; }
+  /* Bleed the rail to the viewport edges so cards don't look boxed in. */
+  .project-rail { margin-inline: -1rem; padding-inline: 1rem; scroll-padding-inline-start: 1rem; }
+  .hero-wireframe { opacity: 0.68; transform: scale(0.88) translate(8%, -3%); }
+  .hero-portrait { filter: drop-shadow(0 16px 40px rgba(0,0,0,0.52)); }
+  .hero-plate { --chamfer: 26px; }
+  .hero-plate-frame { --len: 18px; inset: -10px; }
+  .hero-plate-frame::before, .hero-plate-frame::after { display: none; }
+  .hero-plate-id { top: -1.5rem; font-size: 0.55rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  /* Delay must be zeroed too — a filled animation would otherwise hold its
+     from-state (invisible) for the full delay before snapping in. */
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
