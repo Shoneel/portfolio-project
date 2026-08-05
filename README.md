@@ -36,21 +36,16 @@ npm run build
 
 ## Deployment (Vercel)
 
-This app is **not** at the repository root — the repo root holds `graphify-out/`
-and `build.md`, and the npm project lives in `portfolio-project/`.
-
-In the Vercel project settings, under **Build and Deployment**:
+This repository is the app itself, so Vercel's defaults apply — leave **Root
+Directory** empty. Importing the repo and selecting the Vite preset is enough;
+`vercel.json` at the repo root pins the settings explicitly:
 
 | Setting | Value |
 | --- | --- |
-| Root Directory | `portfolio-project` |
+| Root Directory | *(leave empty)* |
 | Framework Preset | Vite (auto-detected) |
 | Build Command | `npm run build` |
 | Output Directory | `dist` |
-
-`vercel.json` lives inside `portfolio-project/` rather than at the repo root:
-Vercel resolves it relative to the Root Directory and cannot read files above
-it, so a root-level config would be ignored.
 
 Set these three [environment variables](https://vercel.com/docs/environment-variables)
 for Production (and Preview, if you want the form live there):
